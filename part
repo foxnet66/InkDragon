@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eo pipefail
+a=$1; b=$2
+export OMP_NUM_THREADS=6
+time ./movie 3840 5 $a $b | ffmpeg -hide_banner -loglevel warning -nostdin -f rawvideo -pixel_format rgb24 -video_size 3840x2160 -framerate 60 -i - -filter_threads 2 -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset veryfast -threads 6 -profile:v high -level 5.2 -x264-params 'aq-mode=3:aq-strength=0.88:rc-lookahead=12:deblock=-1,-1' -crf 15.5 -maxrate 114M -bufsize 140M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -y frames/ch$a.mp4
