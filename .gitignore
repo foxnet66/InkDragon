@@ -1,0 +1,9 @@
+art/*.bin
+/frames/
+/movie
+/fluid
+/list.txt
+/orch.npy
+*.mp4
+__pycache__/
+.DS_Store
